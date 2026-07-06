@@ -15,11 +15,11 @@ export default function SideBar({ mobileSlideBar, setmobileSlideBar }) {
                                 <span>Dashboard</span>
                             </NavLink>
                         </li>
-                        <li>
-                            <a href="javascript:void(0);">
+                        <li onClick={()=>setmobileSlideBar(false)}>
+                            <NavLink to="/admin/activity">
                                 <i className="demo-icon icon-activity" />
                                 <span>Activity</span>
-                            </a>
+                            </NavLink>
                         </li>
                         <li>
                             <a href="javascript:void(0);">
@@ -39,7 +39,7 @@ export default function SideBar({ mobileSlideBar, setmobileSlideBar }) {
                                 <span>Roles &amp; Permission</span>
                             </a>
                         </li>
-                        <li>
+                        <li  onClick={() => setmobileSlideBar(false)}>
                             <NavLink to="/admin/manage-user">
                                 <i className="demo-icon icon-manage-user" />
                                 <span>Manage Users</span>

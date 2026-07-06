@@ -5,6 +5,7 @@ import MainLayout from "../layouts/MainLayout";
 import Dashboard from "../pages/dashboard/Dashboard";
 import User from "../pages/users/User";
 import ManageUser from "../pages/manage-user/ManageUser";
+import Activity from "../pages/activity/Activity";
 
 export const routes = createBrowserRouter([
     {
@@ -36,6 +37,10 @@ export const routes = createBrowserRouter([
             {
                 path: "manage-user",
                 element: <ManageUser />,
+            },
+            {
+                path: "activity",
+                element: <Activity />
             }
         ],
     },
