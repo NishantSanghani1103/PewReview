@@ -83,103 +83,12 @@ export default function Activity() {
                                                 <td align="center">
                                                     <span className="d-flex gap-2 justify-content-center">
                                                         <img
-                                                            src="images/gallery-1.png"
+                                                            src="/assets/images/gallery-1.png"
                                                             className="post-img"
                                                             alt="gallery-1"
                                                         />
                                                         <img
-                                                            src="images/gallery-1.png"
-                                                            className="post-img"
-                                                            alt="gallery-1"
-                                                        />
-                                                    </span>
-                                                </td>
-                                                <td>Ammunition</td>
-                                                <td>
-                                                    <p className="content-viewmore mb-0">
-                                                        Lorem ipsum dolor sit amet, consectetur amet lorem
-                                                        ipsum dolor sit amet, consectetur amet{" "}
-                                                    </p>
-                                                    <a
-                                                        href="javascript:void(0);"
-                                                        className="basic-links view-toggle"
-                                                    >
-                                                        View
-                                                    </a>
-                                                </td>
-                                                <td>4.2</td>
-                                                <td>
-                                                    <p className="content-viewmore mb-0">
-                                                        Lorem ipsum dolor sit amet, consectetur amet lorem
-                                                        ipsum dolor sit amet, consectetur amet{" "}
-                                                    </p>
-                                                    <a
-                                                        href="javascript:void(0);"
-                                                        className="basic-links view-toggle"
-                                                    >
-                                                        View
-                                                    </a>
-                                                </td>
-                                                <td>
-                                                    <a href="javascript:void(0);" className="basic-links">
-                                                        1287
-                                                    </a>
-                                                </td>
-                                                <td>
-                                                    <a href="javascript:void(0);" className="basic-links">
-                                                        1287
-                                                    </a>
-                                                </td>
-                                                <td>
-                                                    <a href="javascript:void(0);" className="basic-links">
-                                                        250
-                                                    </a>
-                                                </td>
-                                                <td>
-                                                    <a href="javascript:void(0);" className="basic-links">
-                                                        05
-                                                    </a>
-                                                </td>
-                                                <td>
-                                                    <a href="javascript:void(0);" className="basic-links">
-                                                        05
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    <span className="d-flex gap-2 align-items-center">
-                                                        <a
-                                                            className="basic-links me-1"
-                                                            href="javascript:void(0);"
-                                                        >
-                                                            <i className="demo-icon icon-eye-line" />
-                                                        </a>
-                                                        <div className="form-check form-switch">
-                                                            <input
-                                                                className="form-check-input"
-                                                                type="checkbox"
-                                                                id="toggle1"
-                                                                defaultChecked=""
-                                                            />
-                                                            <label
-                                                                className="form-check-label"
-                                                                htmlFor="toggle1"
-                                                            />
-                                                        </div>
-                                                    </span>
-                                                </td>
-                                                <td>Tom Curran</td>
-                                                <td>07/24/205</td>
-                                                <td align="center">
-                                                    <span className="d-flex gap-2 justify-content-center">
-                                                        <img
-                                                            src="images/gallery-1.png"
-                                                            className="post-img"
-                                                            alt="gallery-1"
-                                                        />
-                                                        <img
-                                                            src="images/gallery-1.png"
+                                                            src="/assets/images/gallery-1.png"
                                                             className="post-img"
                                                             alt="gallery-1"
                                                         />
@@ -265,12 +174,103 @@ export default function Activity() {
                                                 <td align="center">
                                                     <span className="d-flex gap-2 justify-content-center">
                                                         <img
-                                                            src="images/gallery-1.png"
+                                                            src="/assets/images/gallery-1.png"
                                                             className="post-img"
                                                             alt="gallery-1"
                                                         />
                                                         <img
-                                                            src="images/gallery-1.png"
+                                                            src="/assets/images/gallery-1.png"
+                                                            className="post-img"
+                                                            alt="gallery-1"
+                                                        />
+                                                    </span>
+                                                </td>
+                                                <td>Ammunition</td>
+                                                <td>
+                                                    <p className="content-viewmore mb-0">
+                                                        Lorem ipsum dolor sit amet, consectetur amet lorem
+                                                        ipsum dolor sit amet, consectetur amet{" "}
+                                                    </p>
+                                                    <a
+                                                        href="javascript:void(0);"
+                                                        className="basic-links view-toggle"
+                                                    >
+                                                        View
+                                                    </a>
+                                                </td>
+                                                <td>4.2</td>
+                                                <td>
+                                                    <p className="content-viewmore mb-0">
+                                                        Lorem ipsum dolor sit amet, consectetur amet lorem
+                                                        ipsum dolor sit amet, consectetur amet{" "}
+                                                    </p>
+                                                    <a
+                                                        href="javascript:void(0);"
+                                                        className="basic-links view-toggle"
+                                                    >
+                                                        View
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <a href="javascript:void(0);" className="basic-links">
+                                                        1287
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <a href="javascript:void(0);" className="basic-links">
+                                                        1287
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <a href="javascript:void(0);" className="basic-links">
+                                                        250
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <a href="javascript:void(0);" className="basic-links">
+                                                        05
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <a href="javascript:void(0);" className="basic-links">
+                                                        05
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <span className="d-flex gap-2 align-items-center">
+                                                        <a
+                                                            className="basic-links me-1"
+                                                            href="javascript:void(0);"
+                                                        >
+                                                            <i className="demo-icon icon-eye-line" />
+                                                        </a>
+                                                        <div className="form-check form-switch">
+                                                            <input
+                                                                className="form-check-input"
+                                                                type="checkbox"
+                                                                id="toggle1"
+                                                                defaultChecked=""
+                                                            />
+                                                            <label
+                                                                className="form-check-label"
+                                                                htmlFor="toggle1"
+                                                            />
+                                                        </div>
+                                                    </span>
+                                                </td>
+                                                <td>Tom Curran</td>
+                                                <td>07/24/205</td>
+                                                <td align="center">
+                                                    <span className="d-flex gap-2 justify-content-center">
+                                                        <img
+                                                            src="/assets/images/gallery-1.png"
+                                                            className="post-img"
+                                                            alt="gallery-1"
+                                                        />
+                                                        <img
+                                                            src="/assets/images/gallery-1.png"
                                                             className="post-img"
                                                             alt="gallery-1"
                                                         />

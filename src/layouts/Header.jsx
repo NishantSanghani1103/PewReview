@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-export default function Header({ setmobileSlideBar }) {
-
+export default function Header({ mobileSlideBar, setmobileSlideBar }) {
     return (
         <>
             <header>
@@ -10,10 +9,10 @@ export default function Header({ setmobileSlideBar }) {
                     <div className="row justify-content-between align-items-center flex-row g-2 g-sm-3 g-xl-4">
                         <div className="col-auto">
                             <div className="logo-section">
-                                <a onClick={() => setmobileSlideBar(prev => !prev)} className="sidebar-toggle">
-                                    <i className="demo-icon icon-toggle-1"></i>
-                                    <i className="demo-icon icon-down-arrow"></i>
-                                </a>
+                                <button onClick={() => setmobileSlideBar(prev => !prev)} className="sidebar-toggle">
+                                    <i className={`demo-icon icon-toggle-1 ${mobileSlideBar ? 'd-block' : 'd-none'}`}></i>
+                                    <i className={`demo-icon icon-left-arrow ${!mobileSlideBar ? 'd-block' : 'd-none'}`}></i>
+                                </button>
                                 <div className="logo">
                                     <Link to="/admin/dashboard">
                                         <img src="/assets/images/logo-white.svg" alt="logo" />

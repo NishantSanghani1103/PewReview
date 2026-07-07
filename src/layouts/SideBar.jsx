@@ -1,7 +1,8 @@
-import React from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import React, { useState } from 'react'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 
 export default function SideBar({ mobileSlideBar, setmobileSlideBar }) {
+    const [masterSubMenu, setmasterSubMenu] = useState(false)
     return (
         <div id="wrapper" className={`content-wrapper ${mobileSlideBar ? 'toggled' : ''}`}>
             {/* sidebar start */}
@@ -15,17 +16,17 @@ export default function SideBar({ mobileSlideBar, setmobileSlideBar }) {
                                 <span>Dashboard</span>
                             </NavLink>
                         </li>
-                        <li onClick={()=>setmobileSlideBar(false)}>
+                        <li onClick={() => setmobileSlideBar(false)}>
                             <NavLink to="/admin/activity">
                                 <i className="demo-icon icon-activity" />
                                 <span>Activity</span>
                             </NavLink>
                         </li>
                         <li>
-                            <a href="javascript:void(0);">
+                            <NavLink to={'/admin/events'}>
                                 <i className="demo-icon icon-roles" />
                                 <span>Events</span>
-                            </a>
+                            </NavLink>
                         </li>
                         <li>
                             <a href="javascript:void(0);">
@@ -39,17 +40,17 @@ export default function SideBar({ mobileSlideBar, setmobileSlideBar }) {
                                 <span>Roles &amp; Permission</span>
                             </a>
                         </li>
-                        <li  onClick={() => setmobileSlideBar(false)}>
-                            <NavLink to="/admin/manage-user">
+                        <li onClick={() => setmobileSlideBar(false)}>
+                            <NavLink to="/admin/user/manage-user">
                                 <i className="demo-icon icon-manage-user" />
                                 <span>Manage Users</span>
                             </NavLink>
                         </li>
                         <li>
-                            <a href="javascript:void(0);">
+                            <NavLink to={'/admin/manage-end-user'}>
                                 <i className="demo-icon icon-manage-end-users" />
                                 <span>Manage End Users</span>
-                            </a>
+                            </NavLink>
                         </li>
                         <li>
                             <a href="javascript:void(0);">
@@ -58,16 +59,16 @@ export default function SideBar({ mobileSlideBar, setmobileSlideBar }) {
                             </a>
                         </li>
                         <li>
-                            <a href="javascript:void(0);">
+                            <NavLink to={'/admin/messages'}>
                                 <i className="demo-icon icon-messaging-1" />
                                 <span>Messaging</span>
-                            </a>
+                            </NavLink>
                         </li>
                         <li>
-                            <a href="javascript:void(0);">
+                            <NavLink to={'/admin/reported-user'}>
                                 <i className="demo-icon icon-reported-uses" />
                                 <span>Reported Users</span>
-                            </a>
+                            </NavLink>
                         </li>
                         <li>
                             <a href="javascript:void(0);">
@@ -81,18 +82,20 @@ export default function SideBar({ mobileSlideBar, setmobileSlideBar }) {
                                 <span>Manage Badges</span>
                             </a>
                         </li>
-                        <li className="has-submenu">
-                            <a
+                        <li className={`has-submenu ng-star-inserted ${masterSubMenu && 'open'}`}>
+                            <Link onClick={() => setmasterSubMenu(!masterSubMenu)}
                                 href="javascript:void(0);"
+                                id="masters"
                                 className="submenu-toggle d-flex w-100 justify-content-between"
                             >
                                 <span>
                                     <i className="demo-icon icon-masters" />
                                     <span>Masters</span>
                                 </span>
+
                                 <i className="demo-icon icon-down-arrow" />
-                            </a>
-                            <ul className="submenu">
+                            </Link>
+                            <ul className={`submenu ${masterSubMenu ? 'd-block' : 'd-none'}`}>
                                 <li>
                                     <a href="javascript:void(0);">Category Master</a>
                                 </li>

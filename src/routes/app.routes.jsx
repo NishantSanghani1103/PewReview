@@ -1,11 +1,16 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
-import AuthLayouts from "../layouts/authLayouts";
+import AuthLayouts from "../layouts/AuthLayouts";
 import Login from "../pages/auth/Login";
 import MainLayout from "../layouts/MainLayout";
 import Dashboard from "../pages/dashboard/Dashboard";
-import User from "../pages/users/User";
-import ManageUser from "../pages/manage-user/ManageUser";
+
+import ManageUser from "../pages/users/manage-user/ManageUser";
 import Activity from "../pages/activity/Activity";
+import UserAdd from "../pages/users/addUser/UserAdd";
+import Event from "../pages/events/Event";
+import EndUser from "../pages/endUsers/manage-end-user/EndUser";
+import Messages from "../pages/messages/Messages";
+import ReportedUser from "../pages/reportedUser/ReportedUser";
 
 export const routes = createBrowserRouter([
     {
@@ -32,15 +37,37 @@ export const routes = createBrowserRouter([
             },
             {
                 path: "user",
-                element: <User />,
+                children: [
+                    {
+                        path: "manage-user",
+                        element: <ManageUser />,
+                    },
+                    {
+                        path: "add",
+                        element: <UserAdd />
+                    }
+                ]
             },
-            {
-                path: "manage-user",
-                element: <ManageUser />,
-            },
+
             {
                 path: "activity",
                 element: <Activity />
+            },
+            {
+                path: "events",
+                element: <Event />
+            },
+            {
+                path: "manage-end-user",
+                element: <EndUser />
+            },
+            {
+                path: "messages",
+                element: <Messages />
+            },
+            {
+                path: "reported-user",
+                element: <ReportedUser />
             }
         ],
     },

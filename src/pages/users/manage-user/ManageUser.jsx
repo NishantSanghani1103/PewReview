@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 export default function ManageUser() {
     return (
@@ -41,12 +42,12 @@ export default function ManageUser() {
                             >
                                 Export
                             </a>
-                            <a
-                                href="javascript:void(0);"
+                            <Link
+                                to={'/admin/user/add'}
                                 className="btn main-btn border-btn blue-btn"
                             >
                                 Add Users
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>

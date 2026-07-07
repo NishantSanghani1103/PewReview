@@ -1,6 +1,8 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 
 export default function Login() {
+    const navigate = useNavigate()
     return (
         <>
             {/* Main Wrapper Start */}
@@ -46,7 +48,7 @@ export default function Login() {
                                             </label>
                                         </div>
                                         <div className="col-12 form-group">
-                                            <button className="btn main-btn w-100">Login</button>
+                                            <button type='button' onClick={()=>navigate("admin/dashboard")} className="btn main-btn w-100">Login</button>
                                         </div>
                                         <div className="col-12 form-group">
                                             <p className="m-0 d-flex flex-wrap justify-content-center gap-1">
