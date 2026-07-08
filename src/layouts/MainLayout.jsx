@@ -5,6 +5,8 @@ import SideBar from './SideBar'
 
 export default function MainLayout() {
     const [mobileSlideBar, setmobileSlideBar] = useState(false)
+
+    
     return (
         <>
             <Header mobileSlideBar={mobileSlideBar} setmobileSlideBar={setmobileSlideBar} />

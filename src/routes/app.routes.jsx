@@ -1,6 +1,6 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import AuthLayouts from "../layouts/AuthLayouts";
-import Login from "../pages/auth/Login";
+
 import MainLayout from "../layouts/MainLayout";
 import Dashboard from "../pages/dashboard/Dashboard";
 
@@ -11,6 +11,7 @@ import Event from "../pages/events/Event";
 import EndUser from "../pages/endUsers/manage-end-user/EndUser";
 import Messages from "../pages/messages/Messages";
 import ReportedUser from "../pages/reportedUser/ReportedUser";
+import Login from "../pages/auth/login/pages/Login";
 
 export const routes = createBrowserRouter([
     {

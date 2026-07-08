@@ -1,9 +1,28 @@
-import React, { useState } from 'react'
+/* eslint-disable react-hooks/set-state-in-effect */
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { apiRequest } from '../services/Api'
+import { API_ROUTES } from '../routes/api.routes'
 
 export default function Header({ mobileSlideBar, setmobileSlideBar }) {
+    const [userData, setuserData] = useState(null)
+    const getUser = async () => {
+        const res = await apiRequest("GET", API_ROUTES.user.getUserProfile, null, null, {
+            useToken: true,
+            showLoader: true,
+        })
+        console.log(res);
+        setuserData(res.data)
+    }
+    useEffect(() => {
+        getUser()
+    }, [])
     return (
         <>
+        {
+            console.log(userData)
+            
+        }
             <header>
                 <div className="container-fluid">
                     <div className="row justify-content-between align-items-center flex-row g-2 g-sm-3 g-xl-4">
@@ -75,8 +94,8 @@ export default function Header({ mobileSlideBar, setmobileSlideBar }) {
                                         className="dropdown-toggle"
                                         data-bs-toggle="dropdown"
                                     >
-                                        <img src="/assets/images/profile-img.png" alt="profile-avtar" />
-                                        <span>Jane Doe</span>
+                                        <img src={userData?.profileImageFullPath} alt="profile-avtar" />
+                                        <span>{userData?.firstName + userData?.lastName}</span>
                                     </a>
                                     <ul className="dropdown-menu">
                                         <li>

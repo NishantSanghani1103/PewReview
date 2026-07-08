@@ -1,102 +1,90 @@
-import axios from "axios";
+/* eslint-disable react-hooks/rules-of-hooks */
+import axios from "axios"
+import { toast } from "react-toastify"
+import { setGlobalLoader } from "../context/LoaderProvider"
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-// For CRA use:
-// const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
-
-const defaultOptions = {
+const apiOp = {
+  showToaster: false,
   showLoader: false,
-  showToast: false,
   useToken: false,
-};
+}
 
-// Optional Loader Functions
-let showLoaderFn = () => {};
-let hideLoaderFn = () => {};
-
-// Optional Toast Functions
-let successToast = () => {};
-let errorToast = () => {};
-
-export const setApiHelpers = ({
-  showLoader,
-  hideLoader,
-  success,
-  error,
-}) => {
-  if (showLoader) showLoaderFn = showLoader;
-  if (hideLoader) hideLoaderFn = hideLoader;
-  if (success) successToast = success;
-  if (error) errorToast = error;
-};
-
-export const apiRequest = async (
-  method,
-  endpoint,
-  body = null,
-  params = null,
-  options = {}
-) => {
-  const mergedOptions = {
-    ...defaultOptions,
-    ...options,
-  };
-
-  if (mergedOptions.showLoader) {
-    showLoaderFn();
+export const apiRequest = async (method, endPoint, body = null, params = null, apiOption = apiOp) => {
+  const apiUrl = `${import.meta.env.VITE_API_BASE_URL}/${endPoint}`
+  const mergedApiOption = {
+    ...apiOp,
+    ...apiOption
   }
 
+  if (mergedApiOption.showLoader) {
+    setGlobalLoader(true)
+  }
+
+  let token = null
+
+  if (mergedApiOption.useToken) {
+    token = localStorage.getItem("TOKEN")
+  }
+
+  const isFormData = body instanceof FormData
+  const headersObj = {
+    'Cache-Control': 'no-cache',
+  }
+  if (!isFormData) {
+    headersObj['Content-Type'] = 'application/json'
+  }
+  if (token) {
+    headersObj['Authorization'] = `Bearer ${token}`
+  }
+
+  let response
   try {
-    let token = "";
-
-    if (mergedOptions.useToken) {
-      token = localStorage.getItem("TOKEN");
+    switch (method) {
+      case "GET":
+        response = await axios.get(apiUrl, {
+          headers: headersObj,
+          params
+        })
+        break
+      case "POST":
+        response = await axios.post(apiUrl, body, {
+          headers: headersObj,
+          params
+        })
+        break
+      case "PUT":
+        response = await axios.put(apiUrl, body, {
+          headers: headersObj,
+          params
+        })
+        break
+      case "DELETE":
+        response = await axios.delete(apiUrl, {
+          headers: headersObj,
+          params
+        })
+        break
+      default:
+        throw new Error("Invalid Method")
     }
-
-    const isFormData = body instanceof FormData;
-
-    const headers = {
-      "Cache-Control": "no-cache",
-    };
-
-    if (!isFormData) {
-      headers["Content-Type"] = "application/json";
+    let responseMessage = {
+      message: response?.data?.message,
+      code: response?.data?.code,
+      status: response?.status,
+      data: response?.data?.data,
+      error: response?.error,
+      token: response?.data?.data?.token
     }
-
-    if (token) {
-      headers.Authorization = `Bearer ${token}`;
+    if (mergedApiOption.showToaster) {
+      toast.success(responseMessage.message)
     }
-
-    const response = await axios({
-      method,
-      url: `${API_BASE_URL}/${endpoint}`,
-      data: body,
-      params,
-      headers,
-    });
-
-    if (mergedOptions.showToast) {
-      successToast(response.data.message);
-    }
-
-    return response.data;
+    return responseMessage
   } catch (error) {
-    const err = error.response?.data;
-
-    if (err?.error) {
-      errorToast(err.error);
-    } else {
-      errorToast(err?.message || "Network Error");
-    }
-
-    throw {
-      message: err?.message,
-      code: error.response?.status,
-      status: false,
-    };
+    toast.error(error?.response?.data?.message)
+    throw error
   } finally {
-    if (mergedOptions.showLoader) {
-      hideLoaderFn();
+    if (mergedApiOption.showLoader) {
+      setGlobalLoader(false)
     }
   }
-};
+} 

@@ -1,6 +1,8 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+
 
 export default function Dashboard() {
+
     return (
         <div className="container-fluid">
             <div className="page-heading">
