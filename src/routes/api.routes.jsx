@@ -4,6 +4,15 @@ export const API_ROUTES = {
     },
     dashboard: "dashboard/GetTopDashboardData",
     user: {
-        getUserProfile: "User/GetUserProfile"
+        getUserProfile: "User/GetUserProfile",
+        userAdd: "User/add"
+    },
+    role: {
+        roleList: "Role/List"
+    },
+    common: {
+        gender: "Common/GetGenders",
+        getCommincateWith: "common/GetCommincateWith",
+        getCountry: "Common/country-codes"
     }
 }

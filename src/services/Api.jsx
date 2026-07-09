@@ -6,7 +6,7 @@ import { setGlobalLoader } from "../context/LoaderProvider"
 const apiOp = {
   showToaster: false,
   showLoader: false,
-  useToken: false,
+  useToken: true,
 }
 
 export const apiRequest = async (method, endPoint, body = null, params = null, apiOption = apiOp) => {
@@ -72,14 +72,21 @@ export const apiRequest = async (method, endPoint, body = null, params = null, a
       code: response?.data?.code,
       status: response?.status,
       data: response?.data?.data,
-      error: response?.error,
+      error: response?.strError,
       token: response?.data?.data?.token
     }
+    console.log(responseMessage);
+
     if (mergedApiOption.showToaster) {
       toast.success(responseMessage.message)
     }
     return responseMessage
   } catch (error) {
+    console.log(error.response.data.strError);
+    if (error.response.data.strError) {
+      toast.error(error.response.data.strError)
+      return
+    }
     toast.error(error?.response?.data?.message)
     throw error
   } finally {

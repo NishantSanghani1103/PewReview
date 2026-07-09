@@ -6,12 +6,13 @@ import Dashboard from "../pages/dashboard/Dashboard";
 
 import ManageUser from "../pages/users/manage-user/ManageUser";
 import Activity from "../pages/activity/Activity";
-import UserAdd from "../pages/users/addUser/UserAdd";
+
 import Event from "../pages/events/Event";
 import EndUser from "../pages/endUsers/manage-end-user/EndUser";
 import Messages from "../pages/messages/Messages";
 import ReportedUser from "../pages/reportedUser/ReportedUser";
 import Login from "../pages/auth/login/pages/Login";
+import UserAdd from "../pages/users/addUser/UserAdd";
 
 export const routes = createBrowserRouter([
     {

@@ -977,7 +977,7 @@ a.basic-links.grey-links:focus {
 
 .custom-checkbox {
   position: relative;
-  padding-left: 10px;
+  padding-left: 25px;
   cursor: pointer;
   user-select: none;
   display: inline-block;
