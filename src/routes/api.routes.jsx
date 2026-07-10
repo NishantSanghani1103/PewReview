@@ -8,7 +8,11 @@ export const API_ROUTES = {
         userAdd: "User/add"
     },
     role: {
-        roleList: "Role/List"
+        roleList: "Role/List",
+        roleView: "Role/Get",
+        roleAdd: "Role/Add",
+        roleDelete: (id) => `Role/Delete/${id}`,
+        roleStatusEdit: (id) => `Role/UpdateStatus/${id}`
     },
     common: {
         gender: "Common/GetGenders",

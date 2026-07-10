@@ -18,3 +18,15 @@ export const loginSchema = z.object({
             "Password must contain at least one special character"
         ),
 })
+
+export const roleSchema = z.object({
+    roleName: z
+        .string()
+        .trim()
+        .min(1, "Role name is required"),
+    description: z
+        .string()
+        .trim()
+        .min(1, "Description  is required")
+
+})

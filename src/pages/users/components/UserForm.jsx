@@ -30,7 +30,7 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
             showToaster: true
         })
         console.log(res.errors);
-        
+
     }
 
 
@@ -241,7 +241,7 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                                             name='commincateWith'
                                             className="child-checkbox"
                                             onChange={handleCommunication}
-                                            value={value.name}
+                                            value={value.id}
                                             defaultChecked=""
                                         />
                                         <span className="checkmark" />

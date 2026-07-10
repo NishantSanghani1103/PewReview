@@ -13,6 +13,8 @@ import Messages from "../pages/messages/Messages";
 import ReportedUser from "../pages/reportedUser/ReportedUser";
 import Login from "../pages/auth/login/pages/Login";
 import UserAdd from "../pages/users/addUser/UserAdd";
+import RoleAndPermission from "../pages/roleAndPermisson/pages/roleAndPermissionView/RoleAndPermission";
+import RoleAndPermissionAdd from "../pages/roleAndPermisson/pages/roleAndPermissionAdd/RoleAndPermissionAdd";
 
 export const routes = createBrowserRouter([
     {
@@ -70,6 +72,19 @@ export const routes = createBrowserRouter([
             {
                 path: "reported-user",
                 element: <ReportedUser />
+            },
+            {
+                path: "role-and-permission",
+                children: [
+                    {
+                        path: "view",
+                        element: <RoleAndPermission />
+                    },
+                    {
+                        path: "add",
+                        element: <RoleAndPermissionAdd />
+                    }
+                ]
             }
         ],
     },

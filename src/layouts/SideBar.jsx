@@ -35,10 +35,10 @@ export default function SideBar({ mobileSlideBar, setmobileSlideBar }) {
                             </a>
                         </li>
                         <li>
-                            <a href="javascript:void(0);">
+                            <NavLink to={'/admin/role-and-permission/view'}>
                                 <i className="demo-icon icon-roles-permission" />
                                 <span>Roles &amp; Permission</span>
-                            </a>
+                            </NavLink>
                         </li>
                         <li onClick={() => setmobileSlideBar(false)}>
                             <NavLink to="/admin/user/manage-user">
