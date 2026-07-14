@@ -60,13 +60,16 @@ export const apiRequest = async (method, endPoint, body = null, params = null, a
         break
       case "DELETE":
         response = await axios.delete(apiUrl, {
+          data: body,
           headers: headersObj,
-          params
-        })
-        break
+          params,
+        });
+        break;
       default:
         throw new Error("Invalid Method")
     }
+    console.log(response);
+
     let responseMessage = {
       message: response?.data?.message,
       code: response?.data?.code,

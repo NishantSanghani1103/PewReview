@@ -29,7 +29,7 @@ export default function RoleAndPermission() {
 
     }
     const handleToggle = async (id, checked) => {
-        console.log(checked);
+        console.log(id,checked);
         const checkedValue = Boolean(checked)
         const payload = {
             isActive: checkedValue,

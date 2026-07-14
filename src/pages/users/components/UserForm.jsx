@@ -1,11 +1,25 @@
 import React, { useEffect, useState } from 'react'
-import { da } from 'zod/v4/locales'
+import { useForm, Controller } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { userSchema } from '../../../validation/zod.validation'
 import { apiRequest } from '../../../services/Api';
 import { API_ROUTES } from '../../../routes/api.routes';
 
-export default function UserForm({ userRoleData, genderData, communicationData, countryData }) {
+export default function UserForm({ userRoleData, genderData, communicationData, countryData, userSingleData }) {
     const [communicationUserData, setcommunicationUserData] = useState([])
+    const [singleRoleData, setsingleRoleData] = useState([])
     const [isOpen, setIsOpen] = useState(false);
+
+    const {
+        register,
+        handleSubmit,
+        reset,
+        formState: { errors, touchedFields }
+    } = useForm({
+        resolver: zodResolver(userSchema),
+        mode: 'onBlur'
+    })
+
     const handleCommunication = (event) => {
         console.log(event.target.value);
         if (event.target.checked) {
@@ -15,28 +29,47 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
             setcommunicationUserData(communicationUserData.filter((value, index) => value != event.target.value))
         }
     }
-    const userAddForm = async (event) => {
-        event.preventDefault()
-        const formData = new FormData(event.target)
-        const data = Object.fromEntries(formData.entries())
-        data.profileImage = data.profileImage.name
+
+    const userAddForm = async (data) => {
+        data.profileImage = data.profileImage?.[0]?.name || ''
         data.commincateWith = communicationUserData
         const selectedCountry = countryData.find((value, index) => value.countryId == data.countryCode)
         data.countryCode = selectedCountry.phoneInternationalCode
         data.countryCodeName = selectedCountry.countryCode
+        console.log(data);
 
         const res = await apiRequest("POST", API_ROUTES.user.userAdd, data, null, {
             showLoader: true,
             showToaster: true
         })
         console.log(res.errors);
+    }
+
+    const handleRoleData = async (id) => {
+        const res = await apiRequest("GET", API_ROUTES.role.roleView, null, {
+            Id: id
+        }, {
+            showLoader: true
+        })
+
+        setsingleRoleData(res.data.permissions)
 
     }
 
-
+    useEffect(() => {
+        if (userSingleData) {
+            reset({
+                firstName: userSingleData.firstName,
+                lastName: userSingleData.lastName,
+                birthDay: userSingleData.birthDay,
+                gender: userSingleData.gender,
+                userName: userSingleData.userName
+            })
+        }
+    }, [userSingleData])
 
     return (
-        <form onSubmit={userAddForm} className="mt-3 mt-xxl-4">
+        <form onSubmit={handleSubmit(userAddForm)} className="mt-3 mt-xxl-4">
             <fieldset className="row">
                 <div className="col-12">
                     <div className="field d-flex align-items-center gap-3">
@@ -53,10 +86,11 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                             </label>
 
                             <input
+
                                 type="file"
                                 id="profileImage"
                                 accept="image/*"
-                                name='profileImage'
+                                {...register('profileImage')}
                                 style={{ display: "none" }}
                             />
                         </div>
@@ -83,10 +117,15 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                         </label>
                         <input
                             type="text"
-                            name="firstName"
-                            className="form-control"
-                            required=""
+                            defaultValue={userSingleData?.firstName}
+                            {...register('firstName')}
+                            className={`form-control ${errors.firstName ? 'is-invalid' : ''}`}
                         />
+                        {errors.firstName && (
+                            <div className="invalid-feedback d-block">
+                                {errors.firstName.message}
+                            </div>
+                        )}
                     </div>
                 </div>
                 <div className="col-sm-6 col-xl-4 mt-3">
@@ -95,11 +134,16 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                             Last Name <span className="danger-color">*</span>
                         </label>
                         <input
+                            defaultValue={userSingleData?.lastName}
                             type="text"
-                            name="lastName"
-                            className="form-control"
-                            required=""
+                            {...register('lastName')}
+                            className={`form-control ${errors.lastName ? 'is-invalid' : ''}`}
                         />
+                        {errors.lastName && (
+                            <div className="invalid-feedback d-block">
+                                {errors.lastName.message}
+                            </div>
+                        )}
                     </div>
                 </div>
                 <div className="col-sm-6 col-xl-4 mt-3">
@@ -109,8 +153,9 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                         </label>
                         <input
                             type="date"
+                            defaultValue={userSingleData?.birthDay}
                             id="date"
-                            name="birthDay"
+                            {...register('birthDay')}
                             className="form-control"
                         />
                     </div>
@@ -120,7 +165,8 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                         <label htmlFor="gender" className="fw-semibold">
                             Gender
                         </label>
-                        <select name='gender' className="form-select">
+                        <select {...register('gender')} defaultValue={userSingleData?.gender} className="form-select">
+                            <option value="">Select Gender</option>
                             {
                                 genderData.map((value, index) => <option key={value.id} value={value.id}>{value.name}</option>)
                             }
@@ -136,10 +182,14 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                         </label>
                         <input
                             type="text"
-                            name="userName"
-                            className="form-control"
-                            required=""
+                            {...register('userName')}
+                            className={`form-control ${errors.userName ? 'is-invalid' : ''}`}
                         />
+                        {errors.userName && (
+                            <div className="invalid-feedback d-block">
+                                {errors.userName.message}
+                            </div>
+                        )}
                     </div>
                 </div>
                 <div className="col-12 mt-2">
@@ -151,7 +201,7 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                         <label htmlFor="address" className="fw-semibold">
                             Address
                         </label>
-                        <textarea type="text" name="address" className="form-control" />
+                        <textarea type="text" {...register('address')} className="form-control" />
                     </div>
                 </div>
 
@@ -167,9 +217,9 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
 
                         <div className="input-group" >
                             <select
-                                name="countryCode"
+                                {...register('countryCode')}
                                 id="countryCode"
-                                className="form-select"
+                                className={`form-select ${errors.countryCode ? 'is-invalid' : ''}`}
                                 style={{ maxWidth: "100px", cursor: "pointer" }}
                             >
                                 <option value="">+1</option>
@@ -183,13 +233,23 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
 
                             <input
                                 type="text"
-                                name="contactNumber"
+                                {...register('contactNumber')}
                                 id="contactNumber"
-                                className="form-control"
+                                className={`form-control ${errors.contactNumber ? 'is-invalid' : ''}`}
                                 placeholder="Enter Contact Number"
                                 maxLength={15}
                             />
                         </div>
+                        {errors.countryCode && (
+                            <div className="invalid-feedback d-block">
+                                {errors.countryCode.message}
+                            </div>
+                        )}
+                        {errors.contactNumber && (
+                            <div className="invalid-feedback d-block">
+                                {errors.contactNumber.message}
+                            </div>
+                        )}
                     </div>
                 </div>
                 <div className="col-sm-6 col-xl-4 mt-3">
@@ -200,12 +260,17 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                         <div className="field-icon">
                             <input
                                 type="email"
-                                name="email"
-                                className="form-control"
+                                {...register('email')}
+                                className={`form-control ${errors.email ? 'is-invalid' : ''}`}
                                 id="email"
                             />
                             {/* <i className="demo-icon icon-eye-line" /> */}
                         </div>
+                        {errors.email && (
+                            <div className="invalid-feedback d-block">
+                                {errors.email.message}
+                            </div>
+                        )}
                     </div>
                 </div>
 
@@ -214,7 +279,8 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                         <label htmlFor="role" className="fw-semibold">
                             Role
                         </label>
-                        <select name='role' className="form-select">
+                        <select {...register('role')} onChange={(e) => handleRoleData(e.target.value)} className="form-select">
+                            <option value="">Select Role</option>
                             {
                                 userRoleData.map((value, index) => <option key={value.id} value={value.id}>{value.role}</option>)
                             }
@@ -254,10 +320,115 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
 
 
                     </div>
+                    {errors.commincateWith && (
+                        <div className="invalid-feedback d-block">
+                            {errors.commincateWith.message}
+                        </div>
+                    )}
                 </div>
+                {
+                    singleRoleData && singleRoleData.length > 0 && (
+                        <div className="col-12 mt-3 mt-xxl-4">
+                            <div className="table-responsive">
+                                <table className="table">
+                                    <thead className="table-dark">
+                                        <tr>
+                                            <th>Accesses Privileges</th>
+                                            <th>Read</th>
+                                            <th>Create</th>
+                                            <th>Update</th>
+                                            <th>Delete</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {
+                                            singleRoleData?.map((value, index) => {
+                                                return (
+                                                    <tr key={index}>
+                                                        <td>{value.menuName}</td>
+                                                        <td>
+
+                                                            <label className="custom-checkbox">
+                                                                <input
+                                                                    disabled
+                                                                    checked={value.isRead}
+                                                                    type="checkbox"
+                                                                    className="child-checkbox"
+                                                                    defaultChecked=""
+                                                                />
+                                                                <span className="checkmark" />
+                                                            </label>
+                                                        </td>
+                                                        <td>
+                                                            {
+                                                                !value.isCreateHide
+                                                                &&
+
+                                                                <label className="custom-checkbox">
+                                                                    <input
+                                                                        checked={value.isCreate}
+                                                                        disabled
+                                                                        type="checkbox"
+                                                                        className="child-checkbox"
+                                                                        defaultChecked=""
+                                                                    />
+                                                                    <span className="checkmark" />
+                                                                </label>
+                                                            }
+                                                        </td>
+                                                        <td>
+                                                            {
+                                                                !value.isUpdateHide
+                                                                &&
+
+                                                                <label className="custom-checkbox">
+                                                                    <input
+                                                                        checked={value.isUpdate}
+                                                                        disabled
+                                                                        type="checkbox"
+                                                                        className="child-checkbox"
+                                                                        defaultChecked=""
+                                                                    />
+                                                                    <span className="checkmark" />
+                                                                </label>
+                                                            }
+                                                        </td>
+                                                        <td>
+                                                            {
+                                                                !value.isDeleteHide
+                                                                &&
+
+                                                                <label className="custom-checkbox">
+                                                                    <input
+                                                                        checked={value.isDelete}
+                                                                        disabled
+                                                                        type="checkbox"
+                                                                        className="child-checkbox"
+                                                                        defaultChecked=""
+                                                                    />
+                                                                    <span className="checkmark" />
+                                                                </label>
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                )
+                                            })
+                                        }
+
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    )
+                }
+
+
+
+
                 <div className="col-12 mt-3 mt-xxl-4">
                     <div className="d-flex flex-wrap justify-content-end gap-3">
-                        <button className="btn main-btn border-btn">Cancel</button>
+                        <button type="button" className="btn main-btn border-btn">Cancel</button>
                         <button type='submit' className="btn main-btn w-auto">Save</button>
                     </div>
                 </div>

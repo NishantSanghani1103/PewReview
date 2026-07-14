@@ -8,7 +8,11 @@ export default function AuthLayouts() {
     if (token) {
         return <Navigate to="/admin/dashboard" replace />;
     }
-
+    else{
+        // console.log("hhihih");
+        
+        return <Navigate to={'/'}/>
+    }
 
     return (
         <>

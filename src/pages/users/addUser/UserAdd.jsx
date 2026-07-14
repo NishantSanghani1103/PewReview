@@ -4,12 +4,15 @@ import React, { useEffect, useState } from 'react'
 import UserForm from '../components/UserForm'
 import { apiRequest } from '../../../services/Api'
 import { API_ROUTES } from '../../../routes/api.routes'
+import { useParams } from 'react-router-dom'
 
 export default function UserAdd() {
     const [userRoleData, setuserRoleData] = useState([])
     const [genderData, setgenderData] = useState([])
     const [communicationData, setcommunicationData] = useState([])
     const [countryData, setcountryData] = useState([])
+    const [userSingleData, setuserSingleData] = useState(null)
+    const { id } = useParams()
     const getUserRole = async () => {
         const res = await apiRequest("POST", API_ROUTES.role.roleList, { page: 1, pageSize: 10 }, null, {
             showLoader: true,
@@ -40,12 +43,26 @@ export default function UserAdd() {
         })
         setcountryData(res.data)
     }
+    const getSingleUser = async () => {
+        const res = await apiRequest("GET", API_ROUTES.user.userSingleView(id), null, null, {
+            showLoader: true,
+
+        })
+        console.log(res.data);
+        setuserSingleData(res.data)
+
+    }
     useEffect(() => {
         getUserRole()
         getGender()
         getCommunication()
         getCountry()
     }, [])
+    useEffect(() => {
+        if (id) {
+            getSingleUser()
+        }
+    }, [id])
     return (
         <div className="container-fluid">
             <div className="tabbar-section">
@@ -68,6 +85,7 @@ export default function UserAdd() {
                 <div className="row">
                     <div className="col-12">
                         <UserForm
+                            userSingleData={userSingleData}
                             genderData={genderData}
                             userRoleData={userRoleData}
                             communicationData={communicationData}

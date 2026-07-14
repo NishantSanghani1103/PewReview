@@ -5,7 +5,11 @@ export const API_ROUTES = {
     dashboard: "dashboard/GetTopDashboardData",
     user: {
         getUserProfile: "User/GetUserProfile",
-        userAdd: "User/add"
+        userAdd: "User/add",
+        userView: "User/GetUsers",
+        userStatusUpdate: (id) => `User/UpdateStatus/${id}`,
+        userDelete: `User`,
+        userSingleView: (id) => `User/${id}`
     },
     role: {
         roleList: "Role/List",
@@ -13,6 +17,7 @@ export const API_ROUTES = {
         roleAdd: "Role/Add",
         roleDelete: (id) => `Role/Delete/${id}`,
         roleStatusEdit: (id) => `Role/UpdateStatus/${id}`
+
     },
     common: {
         gender: "Common/GetGenders",

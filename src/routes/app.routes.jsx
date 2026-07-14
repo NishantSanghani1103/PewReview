@@ -19,13 +19,14 @@ import RoleAndPermissionAdd from "../pages/roleAndPermisson/pages/roleAndPermiss
 export const routes = createBrowserRouter([
     {
         path: "/",
-        element: <AuthLayouts />,
         children: [
+
             {
                 index: true,
                 element: <Login />,
             },
-        ],
+        ]
+
     },
     {
         path: "/admin",
@@ -48,6 +49,10 @@ export const routes = createBrowserRouter([
                     },
                     {
                         path: "add",
+                        element: <UserAdd />
+                    },
+                    {
+                        path: "edit/:id",
                         element: <UserAdd />
                     }
                 ]
@@ -82,6 +87,10 @@ export const routes = createBrowserRouter([
                     },
                     {
                         path: "add",
+                        element: <RoleAndPermissionAdd />
+                    },
+                    {
+                        path: "edit/:id",
                         element: <RoleAndPermissionAdd />
                     }
                 ]

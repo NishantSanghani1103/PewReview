@@ -1,7 +1,63 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { apiRequest } from '../../../services/Api'
+import { API_ROUTES } from '../../../routes/api.routes'
 
 export default function ManageUser() {
+    const [manageUserData, setmanageUserData] = useState([])
+    const [ids, setids] = useState([])
+    const getManageUser = async () => {
+        const res = await apiRequest("POST", API_ROUTES.user.userView, { page: 1, pageSize: 10 }, null, {
+            showLoader: true
+        })
+        console.log(res.data);
+        setmanageUserData(res.data.data)
+    }
+    const handleChange = (event) => {
+        if (event.target.checked) {
+
+            setids([...ids, event.target.value])
+        }
+        else {
+            setids(ids.filter((value, index) => value != event.target.value))
+        }
+    }
+
+    const handleStatusChange = async (id, checked) => {
+        if (confirm("Are You Want To Change Status ? ")) {
+
+            const res = await apiRequest("PUT", API_ROUTES.user.userStatusUpdate(id), null, {
+                isActive: checked
+            }, {
+                showLoader: true,
+                showToaster: true
+            })
+            if (res.status) {
+                getManageUser()
+            }
+            console.log(res);
+        }
+
+    }
+
+    const handleDelete = async () => {
+        if (confirm("Are You Want To Delete User ?")) {
+
+            const res = await apiRequest("DELETE", API_ROUTES.user.userDelete, { userIds: ids }, null, {
+                showLoader: true,
+                showToaster: true
+            })
+            if (res.status) {
+                getManageUser()
+            }
+        }
+
+    }
+    useEffect(() => {
+        getManageUser()
+    }, [])
+
+
     return (
         <div className="container-fluid">
             <div className="tabbar-section">
@@ -24,12 +80,18 @@ export default function ManageUser() {
                     </div>
                     <div className="col-12 col-lg">
                         <div className="btn-list d-flex justify-content-lg-end flex-wrap gap-2 gap-md-3 text-end">
-                            <a
-                                href="javascript:void(0);"
-                                className="btn main-btn border-btn danger-btn"
-                            >
-                                Delete
-                            </a>
+                            {
+                                ids.length >= 1
+                                &&
+
+                                <Link
+                                    href="javascript:void(0);"
+                                    className="btn main-btn border-btn danger-btn"
+                                    onClick={handleDelete}
+                                >
+                                    Delete
+                                </Link>
+                            }
                             <a
                                 href="javascript:void(0);"
                                 className="btn main-btn border-btn blue-btn"
@@ -73,262 +135,59 @@ export default function ManageUser() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>
-                                            <label className="custom-checkbox">
-                                                <input type="checkbox" className="child-checkbox" />
-                                                <span className="checkmark" />
-                                            </label>
-                                        </td>
-                                        <td>
-                                            <span className="d-flex gap-2 align-items-center">
-                                                <a
-                                                    className="small-square-btn edit-btn"
-                                                    href="manage-user-edit.html"
-                                                >
-                                                    <i className="demo-icon icon-edit-1" />
-                                                </a>
-                                                <a
-                                                    className="small-square-btn danger-btn"
-                                                    href="javascript:void(0);"
-                                                >
-                                                    <i className="demo-icon icon-delete-1" />
-                                                </a>
-                                            </span>
-                                        </td>
-                                        <td>Tom</td>
-                                        <td>Curran</td>
-                                        <td>Admin</td>
-                                        <td>+18478799831</td>
-                                        <td>kem.s@gmail.com</td>
-                                        <td>
-                                            <div className="tag basic-tag">Inactive</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <label className="custom-checkbox">
-                                                <input type="checkbox" className="child-checkbox" />
-                                                <span className="checkmark" />
-                                            </label>
-                                        </td>
-                                        <td>
-                                            <span className="d-flex gap-2 align-items-center">
-                                                <a
-                                                    className="small-square-btn edit-btn"
-                                                    href="manage-user-edit.html"
-                                                >
-                                                    <i className="demo-icon icon-edit-1" />
-                                                </a>
-                                                <a
-                                                    className="small-square-btn danger-btn"
-                                                    href="javascript:void(0);"
-                                                >
-                                                    <i className="demo-icon icon-delete-1" />
-                                                </a>
-                                            </span>
-                                        </td>
-                                        <td>Christopher</td>
-                                        <td>Nolan</td>
-                                        <td>Supervisor</td>
-                                        <td>+18478799831</td>
-                                        <td>kem.s@gmail.com</td>
-                                        <td>
-                                            <div className="tag basic-tag">Inactive</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <label className="custom-checkbox">
-                                                <input type="checkbox" className="child-checkbox" />
-                                                <span className="checkmark" />
-                                            </label>
-                                        </td>
-                                        <td>
-                                            <span className="d-flex gap-2 align-items-center">
-                                                <a
-                                                    className="small-square-btn edit-btn"
-                                                    href="manage-user-edit.html"
-                                                >
-                                                    <i className="demo-icon icon-edit-1" />
-                                                </a>
-                                                <a
-                                                    className="small-square-btn danger-btn"
-                                                    href="javascript:void(0);"
-                                                >
-                                                    <i className="demo-icon icon-delete-1" />
-                                                </a>
-                                            </span>
-                                        </td>
-                                        <td>Tom</td>
-                                        <td>Curran</td>
-                                        <td>Test role</td>
-                                        <td>+18478799831</td>
-                                        <td>kem.s@gmail.com</td>
-                                        <td>
-                                            <div className="tag basic-tag">Inactive</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <label className="custom-checkbox">
-                                                <input type="checkbox" className="child-checkbox" />
-                                                <span className="checkmark" />
-                                            </label>
-                                        </td>
-                                        <td>
-                                            <span className="d-flex gap-2 align-items-center">
-                                                <a
-                                                    className="small-square-btn edit-btn"
-                                                    href="manage-user-edit.html"
-                                                >
-                                                    <i className="demo-icon icon-edit-1" />
-                                                </a>
-                                                <a
-                                                    className="small-square-btn danger-btn"
-                                                    href="javascript:void(0);"
-                                                >
-                                                    <i className="demo-icon icon-delete-1" />
-                                                </a>
-                                            </span>
-                                        </td>
-                                        <td>Tom</td>
-                                        <td>Curran</td>
-                                        <td>Supervisor</td>
-                                        <td>+18478799831</td>
-                                        <td>kem.s@gmail.com</td>
-                                        <td>
-                                            <div className="tag basic-tag">Inactive</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <label className="custom-checkbox">
-                                                <input type="checkbox" className="child-checkbox" />
-                                                <span className="checkmark" />
-                                            </label>
-                                        </td>
-                                        <td>
-                                            <span className="d-flex gap-2 align-items-center">
-                                                <a
-                                                    className="small-square-btn edit-btn"
-                                                    href="manage-user-edit.html"
-                                                >
-                                                    <i className="demo-icon icon-edit-1" />
-                                                </a>
-                                                <a
-                                                    className="small-square-btn danger-btn"
-                                                    href="javascript:void(0);"
-                                                >
-                                                    <i className="demo-icon icon-delete-1" />
-                                                </a>
-                                            </span>
-                                        </td>
-                                        <td>Tom</td>
-                                        <td>Curran</td>
-                                        <td>Admin</td>
-                                        <td>+18478799831</td>
-                                        <td>kem.s@gmail.com</td>
-                                        <td>
-                                            <div className="tag basic-tag">Inactive</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <label className="custom-checkbox">
-                                                <input type="checkbox" className="child-checkbox" />
-                                                <span className="checkmark" />
-                                            </label>
-                                        </td>
-                                        <td>
-                                            <span className="d-flex gap-2 align-items-center">
-                                                <a
-                                                    className="small-square-btn edit-btn"
-                                                    href="manage-user-edit.html"
-                                                >
-                                                    <i className="demo-icon icon-edit-1" />
-                                                </a>
-                                                <a
-                                                    className="small-square-btn danger-btn"
-                                                    href="javascript:void(0);"
-                                                >
-                                                    <i className="demo-icon icon-delete-1" />
-                                                </a>
-                                            </span>
-                                        </td>
-                                        <td>Tom</td>
-                                        <td>Curran</td>
-                                        <td>Admin</td>
-                                        <td>+18478799831</td>
-                                        <td>kem.s@gmail.com</td>
-                                        <td>
-                                            <div className="tag basic-tag">Inactive</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <label className="custom-checkbox">
-                                                <input type="checkbox" className="child-checkbox" />
-                                                <span className="checkmark" />
-                                            </label>
-                                        </td>
-                                        <td>
-                                            <span className="d-flex gap-2 align-items-center">
-                                                <a
-                                                    className="small-square-btn edit-btn"
-                                                    href="manage-user-edit.html"
-                                                >
-                                                    <i className="demo-icon icon-edit-1" />
-                                                </a>
-                                                <a
-                                                    className="small-square-btn danger-btn"
-                                                    href="javascript:void(0);"
-                                                >
-                                                    <i className="demo-icon icon-delete-1" />
-                                                </a>
-                                            </span>
-                                        </td>
-                                        <td>Tom</td>
-                                        <td>Curran</td>
-                                        <td>Admin</td>
-                                        <td>+18478799831</td>
-                                        <td>kem.s@gmail.com</td>
-                                        <td>
-                                            <div className="tag basic-tag">Inactive</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <label className="custom-checkbox">
-                                                <input type="checkbox" className="child-checkbox" />
-                                                <span className="checkmark" />
-                                            </label>
-                                        </td>
-                                        <td>
-                                            <span className="d-flex gap-2 align-items-center">
-                                                <a
-                                                    className="small-square-btn edit-btn"
-                                                    href="manage-user-edit.html"
-                                                >
-                                                    <i className="demo-icon icon-edit-1" />
-                                                </a>
-                                                <a
-                                                    className="small-square-btn danger-btn"
-                                                    href="javascript:void(0);"
-                                                >
-                                                    <i className="demo-icon icon-delete-1" />
-                                                </a>
-                                            </span>
-                                        </td>
-                                        <td>Tom</td>
-                                        <td>Curran</td>
-                                        <td>Admin</td>
-                                        <td>+18478799831</td>
-                                        <td>kem.s@gmail.com</td>
-                                        <td>
-                                            <div className="tag basic-tag">Inactive</div>
-                                        </td>
-                                    </tr>
+                                    {
+                                        manageUserData.map((value, index) => {
+                                            return (
+                                                <tr key={value.id}>
+                                                    <td>
+                                                        <label className="custom-checkbox">
+                                                            <input onChange={handleChange} value={value.id} type="checkbox" className="child-checkbox" />
+                                                            <span className="checkmark" />
+                                                        </label>
+                                                    </td>
+                                                    <td>
+                                                        <span className="d-flex gap-2 align-items-center">
+                                                            <Link
+                                                                to={`/admin/user/edit/${value.id}`}
+                                                                className="small-square-btn edit-btn"
+
+                                                            >
+                                                                <i className="demo-icon icon-edit-1" />
+                                                            </Link>
+                                                            <button
+                                                                onClick={() => handleDelete(value.id)}
+                                                                className="small-square-btn danger-btn"
+                                                                href="javascript:void(0);"
+                                                            >
+                                                                <i className="demo-icon icon-delete-1" />
+                                                            </button>
+                                                        </span>
+                                                    </td>
+                                                    <td>{value.firstName}</td>
+                                                    <td>{value.lastName}</td>
+                                                    <td>{value.roleName}</td>
+                                                    <td>{value.contactNumber}</td>
+                                                    <td>{value.email}</td>
+                                                    <td>
+                                                        <div className="form-check form-switch">
+                                                            <input
+                                                                className="form-check-input"
+                                                                type="checkbox"
+                                                                checked={value.isActive}
+
+                                                                onChange={(e) => handleStatusChange(value.id, e.target.checked)}
+                                                            />
+                                                            <label
+                                                                className="form-check-label"
+
+                                                            />
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            )
+                                        })
+                                    }
+
                                 </tbody>
                             </table>
                         </div>

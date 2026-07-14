@@ -30,3 +30,47 @@ export const roleSchema = z.object({
         .min(1, "Description  is required")
 
 })
+
+export const userSchema = z.object({
+    firstName: z
+        .string()
+        .trim()
+        .min(1, "First name is required"),
+    lastName: z
+        .string()
+        .trim()
+        .min(1, "Last name is required"),
+    birthDay: z
+        .string()
+        .optional()
+        .refine(val => !val || !isNaN(Date.parse(val)), "Invalid date"),
+    gender: z
+        .string()
+        .optional(),
+    userName: z
+        .string()
+        .trim()
+        .min(1, "Username is required")
+        .min(3, "Username must be at least 3 characters"),
+    address: z
+        .string()
+        .optional(),
+    contactNumber: z
+        .string()
+        .trim()
+        .min(1, "Contact number is required")
+        .regex(/^\d+$/, "Contact number must contain only digits")
+        .min(10, "Contact number must be at least 10 digits"),
+    countryCode: z
+        .string()
+        .min(1, "Country code is required"),
+    email: z
+        .string()
+        .email("Please enter a valid email address"),
+    role: z
+        .string()
+        .optional(),
+    profileImage: z
+        .any()
+        .optional()
+})
