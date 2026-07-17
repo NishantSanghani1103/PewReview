@@ -70,9 +70,9 @@ export default function Header({ mobileSlideBar, setmobileSlideBar }) {
                                             <i className="demo-icon icon-message-2" />
                                             <span>5</span>
                                         </a>
-                                        <ul class="dropdown-menu">
-                                            <li><a class="dropdown-item" href="profile.html">List One</a></li>
-                                            <li><a class="dropdown-item" href="#">List Two</a></li>
+                                        <ul className="dropdown-menu">
+                                            <li><a className="dropdown-item" href="profile.html">List One</a></li>
+                                            <li><a className="dropdown-item" href="#">List Two</a></li>
                                         </ul>
                                     </li>
                                     <li className="dropdown no-arrow notification">

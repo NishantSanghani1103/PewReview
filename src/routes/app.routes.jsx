@@ -15,6 +15,7 @@ import Login from "../pages/auth/login/pages/Login";
 import UserAdd from "../pages/users/addUser/UserAdd";
 import RoleAndPermission from "../pages/roleAndPermisson/pages/roleAndPermissionView/RoleAndPermission";
 import RoleAndPermissionAdd from "../pages/roleAndPermisson/pages/roleAndPermissionAdd/RoleAndPermissionAdd";
+import EndUserView from "../pages/endUsers/manage-end-user/EndUserView";
 
 export const routes = createBrowserRouter([
     {
@@ -69,6 +70,10 @@ export const routes = createBrowserRouter([
             {
                 path: "manage-end-user",
                 element: <EndUser />
+            },
+            {
+                path: "manage-end-user/view/:id",
+                element: <EndUserView />
             },
             {
                 path: "messages",

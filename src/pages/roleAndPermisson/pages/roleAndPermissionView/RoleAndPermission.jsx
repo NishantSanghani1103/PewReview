@@ -4,16 +4,72 @@ import { Link } from 'react-router-dom'
 import { apiRequest } from '../../../../services/Api'
 import { API_ROUTES } from '../../../../routes/api.routes'
 import RoleRow from '../../components/RoleRow'
+import { Grid, GridColumn } from '@progress/kendo-react-grid'
+const RoleActionCell = (props) => {
+    const item = props.dataItem;
 
+    return (
+        <td {...props.tdProps}>
+            <div className="d-flex gap-2 align-items-center">
+
+                <Link
+                    to={`/admin/role-and-permission/edit/${item.id}`}
+                    className="small-square-btn edit-btn"
+                >
+                    <i className="demo-icon icon-edit-1" />
+                </Link>
+
+                <button
+                    type="button"
+                    className="small-square-btn danger-btn border-0"
+                    onClick={() => props.onDelete(item.id)}
+                >
+                    <i className="demo-icon icon-delete-1" />
+                </button>
+
+            </div>
+        </td>
+    );
+};
+const RoleStatusCell = (props) => {
+    const item = props.dataItem;
+
+    return (
+        <td {...props.tdProps}>
+            <div className="form-check form-switch">
+                <input
+                    className="form-check-input"
+                    type="checkbox"
+                    checked={item.isActive}
+                    onChange={(e) =>
+                        props.onToggle(item.id, e.target.checked)
+                    }
+                />
+                <label className="form-check-label"></label>
+            </div>
+        </td>
+    );
+};
 export default function RoleAndPermission() {
     const [roleData, setroleData] = useState([])
     const [customSearch, setcustomSearch] = useState("")
+    const [total, setTotal] = useState(0)
+    const [dataState, setDataState] = useState({ skip: 0, take: 10 })
+    const [kendoSort, setKendoSort] = useState([])
+    const [sort, setsort] = useState([])
     const getRole = async () => {
-        const res = await apiRequest("POST", API_ROUTES.role.roleList, { page: 1, pageSize: 10 ,customSearch },null, {
+        const page = Math.floor(dataState.skip / dataState.take) + 1
+        const payload = {
+            page,
+            pageSize: dataState.take,
+            customSearch,
+            Sorts: sort,
+        }
+        const res = await apiRequest("POST", API_ROUTES.role.roleList, payload, null, {
             showLoader: true,
         })
-        setroleData(res.data.data);
-
+        setroleData(res.data.data)
+        setTotal(res.data.data.totalRecord || 0)
     }
     const handleRoleDelete = async (id) => {
         if (confirm("Are You Want To Delete Role ?")) {
@@ -29,7 +85,7 @@ export default function RoleAndPermission() {
 
     }
     const handleToggle = async (id, checked) => {
-        console.log(id,checked);
+        console.log(id, checked);
         const checkedValue = Boolean(checked)
         const payload = {
             isActive: checkedValue,
@@ -48,9 +104,10 @@ export default function RoleAndPermission() {
             }
         }
     }
+    // fetch on mount and when paging, sorting or search changes
     useEffect(() => {
         getRole()
-    }, [customSearch])
+    }, [customSearch, dataState.skip, dataState.take, sort])
 
     return (
         <div className="container-fluid">
@@ -95,7 +152,87 @@ export default function RoleAndPermission() {
                 <div className="row">
                     <div className="col-12 mt-3 mt-xxl-4">
                         <div className="table-responsive">
-                            <table className="table">
+                            <Grid
+                                className="table-wrapper"
+                                data={roleData}
+                                total={total}
+
+                                skip={dataState.skip}
+                                take={dataState.take}
+
+                                sortable={{ allowUnsort: true, mode: 'single' }}
+
+                                sort={kendoSort}
+
+                                pageable={{
+                                    buttonCount: 5,
+                                    pageSizes: [10, 20, 50],
+                                    previousNext: true,
+                                    info: true,
+                                    type: "numeric"
+                                }}
+                                {...dataState}
+                                onDataStateChange={(e) => {
+                                    setDataState(e.dataState)
+                                    const nextSort = e.dataState.sort || []
+                                    setKendoSort(nextSort)
+                                    if (nextSort.length > 0) {
+                                        setsort([
+                                            { field: nextSort[0].field, direction: nextSort[0].dir === 'asc' ? 0 : 1 }
+                                        ])
+                                    } else {
+                                        setsort([])
+                                    }
+                                }}
+                            >
+
+                                <GridColumn
+                                    title="Action"
+                                    width="120px"
+                                    cells={{
+                                        data: (props) => (
+                                            <RoleActionCell
+                                                {...props}
+                                                onDelete={handleRoleDelete}
+                                            />
+                                        )
+                                    }}
+                                />
+
+                                <GridColumn
+                                    field="role"
+                                    title="Role Name"
+                                    width={"320px"}
+                                />
+
+                                <GridColumn
+                                    field="description"
+                                    title="Description"
+                                    width="500px"
+                                />
+
+                                <GridColumn
+                                    field="noOfUser"
+                                    title="No. of Users"
+                                    width="190px"
+                                />
+
+                                <GridColumn
+                                    field='isActive'
+                                    title="Status"
+                                    width="107px"
+                                    cells={{
+                                        data: (props) => (
+                                            <RoleStatusCell
+                                                {...props}
+                                                onToggle={handleToggle}
+                                            />
+                                        )
+                                    }}
+                                />
+
+                            </Grid>
+                            {/* <table className="table">
                                 <thead className="table-dark">
                                     <tr>
 
@@ -118,7 +255,7 @@ export default function RoleAndPermission() {
 
 
                                 </tbody>
-                            </table>
+                            </table> */}
                         </div>
                     </div>
                 </div>

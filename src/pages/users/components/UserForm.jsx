@@ -4,12 +4,13 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { userSchema } from '../../../validation/zod.validation'
 import { apiRequest } from '../../../services/Api';
 import { API_ROUTES } from '../../../routes/api.routes';
+import { useNavigate } from 'react-router-dom';
 
-export default function UserForm({ userRoleData, genderData, communicationData, countryData, userSingleData }) {
+export default function UserForm({ userRoleData, genderData, communicationData, countryData, userSingleData, id }) {
     const [communicationUserData, setcommunicationUserData] = useState([])
     const [singleRoleData, setsingleRoleData] = useState([])
     const [isOpen, setIsOpen] = useState(false);
-
+    const navigate = useNavigate()
     const {
         register,
         handleSubmit,
@@ -36,13 +37,29 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
         const selectedCountry = countryData.find((value, index) => value.countryId == data.countryCode)
         data.countryCode = selectedCountry.phoneInternationalCode
         data.countryCodeName = selectedCountry.countryCode
-        console.log(data);
+        let res
+        if (id) {
 
-        const res = await apiRequest("POST", API_ROUTES.user.userAdd, data, null, {
-            showLoader: true,
-            showToaster: true
-        })
-        console.log(res.errors);
+            res = await apiRequest("PUT", API_ROUTES.user.userEdit, {
+                ...data,
+                userId: id
+            }, null, {
+                showLoader: true,
+                showToaster: true
+            })
+        }
+        else {
+            res = await apiRequest("POST", API_ROUTES.user.userAdd, data, null, {
+                showLoader: true,
+                showToaster: true
+            })
+        }
+        if (res.status) {
+
+            navigate("/admin/user/manage-user")
+        }
+
+
     }
 
     const handleRoleData = async (id) => {
@@ -63,8 +80,15 @@ export default function UserForm({ userRoleData, genderData, communicationData, 
                 lastName: userSingleData.lastName,
                 birthDay: userSingleData.birthDay,
                 gender: userSingleData.gender,
-                userName: userSingleData.userName
+                userName: userSingleData.userName,
+                address: userSingleData.address,
+                contactNumber: userSingleData.contactNumber,
+                countryCode: userSingleData.countryCode,
+                email: userSingleData.email,
+                role: userSingleData.roleId,
+                commincateWith: userSingleData.commincateWith
             })
+            handleRoleData(userSingleData.roleId);
         }
     }, [userSingleData])
 

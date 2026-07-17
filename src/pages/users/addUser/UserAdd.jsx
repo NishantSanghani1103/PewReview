@@ -85,6 +85,7 @@ export default function UserAdd() {
                 <div className="row">
                     <div className="col-12">
                         <UserForm
+                            id={id}
                             userSingleData={userSingleData}
                             genderData={genderData}
                             userRoleData={userRoleData}

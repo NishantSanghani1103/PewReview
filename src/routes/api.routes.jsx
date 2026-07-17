@@ -9,7 +9,12 @@ export const API_ROUTES = {
         userView: "User/GetUsers",
         userStatusUpdate: (id) => `User/UpdateStatus/${id}`,
         userDelete: `User`,
-        userSingleView: (id) => `User/${id}`
+        userSingleView: (id) => `User/${id}`,
+        userEdit: `User/update`
+    },
+    endUser: {
+        endUserView: "EndUser/GetUsers",
+        endUserSingleView: (id) => `EndUser/${id}`
     },
     role: {
         roleList: "Role/List",
